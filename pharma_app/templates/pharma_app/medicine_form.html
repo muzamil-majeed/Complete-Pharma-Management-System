@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            
+        </title>
+    </head>
+    <body>
+
+        <h2>
+            {% if form.instance.pk %}
+                Update Medicine
+            {% else %}
+                Add Medicine
+            {% endif %}
+        </h2>
+
+        <form>
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">{% if form.instance.pk %}Update{% else %}Save{% endif %}</button>
+        </form>
+
+        <a href="{% url 'medicine_list' %}">Back to Medicines</a>
+        
+    </body>
+</html>
