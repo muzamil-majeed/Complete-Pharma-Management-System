@@ -9,7 +9,7 @@ urlpatterns = [
     path("",views.PharmacistHomePageView.as_view(),name="pharmacist_homepage"),
     path("medicines/",views.MedicineListView.as_view(),name="medicine_list"),
     path("medicines/add/",views.MedicineCreateView.as_view(),name="medicine_create"),
-    path("medicines/<int:pk>",views.MedicineUpdateView.as_view(),name="medicine_update"),
-    path("medicines/<int:pk>",views.MedicineDelete.as_view(),name="medicine_delete")
+    path("medicines/<int:pk>/edit/",views.MedicineUpdateView.as_view(),name="medicine_update"),
+    path("medicines/<int:pk>/delete/",views.MedicineDelete.as_view(),name="medicine_delete")
   
 ]

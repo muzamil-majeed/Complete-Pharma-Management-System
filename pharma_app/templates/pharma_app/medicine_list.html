@@ -6,6 +6,19 @@
         </title>
     </head>
     <body>
-        <h1>Medicine List</h1>
+        <h1>Welcome to medicine list</h1>
+    
+        {% for company,medicines in medicines_by_company %}
+        <h3>{{ company }}</h3>
+        <ul>
+            {% for medicine in medicines %}
+            <li>
+                {{ medicine }}
+                <a href="{% url 'medicine_update' medicine.id %}">Edit</a>
+                <a href="{% url 'medicine_delete' medicine.id %}"> <button>Delete</button></a>
+            </li>
+            {% endfor %}
+        </ul>  
+        {% endfor %} 
     </body>
 </html>

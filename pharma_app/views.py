@@ -5,6 +5,8 @@ from django.views import View
 from django.contrib.auth.mixins import LoginRequiredMixin
 from .forms import LoginForm,MedicineModelForm
 from .models import MedicineModel
+from collections import defaultdict
+from django.core.exceptions import PermissionDenied
 
 # Create your views here.
 
@@ -41,19 +43,16 @@ def logout_view(request):
 
 class AdminHomePageView(LoginRequiredMixin,View):
     login_url = 'login' 
-
     def get(self,request):
         return render(request,"pharma_app/admin_home_page.html")
     
-
-    def post(self,request):
-        pass
-
 
 class StaffHomePageView(LoginRequiredMixin,View):
     login_url = 'login'
 
     def get(self,request):
+        if request.user.role != "admin":
+            raise PermissionDenied()
         return render(request,"pharma_app/staff_home_page.html")
     
 
@@ -70,7 +69,11 @@ class MedicineListView(LoginRequiredMixin,View):
         if request.user.role not in ["admin", "pharmacist"]:
             raise PermissionDenied()
         medicines = MedicineModel.objects.all()
-        return render(request,"pharma_app/medicine_list.html",{"medicines":medicines})
+        medicines_by_company = defaultdict(list) #for every key, value is list
+        for medicine in medicines:
+            medicines_by_company[medicine.company].append(medicine)
+        medicines_by_company_list = list(medicines_by_company.items())
+        return render(request,"pharma_app/medicine_list.html",{"medicines_by_company":medicines_by_company_list})
 
 class MedicineCreateView(LoginRequiredMixin,View):
     def get(self,request):

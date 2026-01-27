@@ -2,10 +2,24 @@
 <html>
     <head>
         <title>
-            
+            Admin Dashboard
         </title>
     </head>
     <body>
-        <h1>Welcome to admin page</h1>
+
+        <h1>Admin Dashboard</h1>
+        <p>Welcome {{ request.user.username}}</p>
+        <hr>
+        <h2>Medicines</h2>
+        <ul>
+            <li>
+                <a href="{% url 'medicine_list' %}">View Medicines</a>
+            </li>
+            <li>
+                <a href="{% url 'medicine_create' %}">Create Medicine</a>
+            </li>
+
+         
+        </ul>
     </body>
 </html>

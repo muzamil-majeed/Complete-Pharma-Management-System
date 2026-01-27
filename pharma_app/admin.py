@@ -16,7 +16,7 @@ class CustomUserAdmin(UserAdmin):
 class MedicineAdmin(admin.ModelAdmin):
     list_display = ("name", "quantity", "price", "expiry_date")
     list_filter = ("company",)
-    search_fields = ("name",)
+    search_fields = ("name","company")
 
 admin.site.register(User, CustomUserAdmin)
 admin.site.register(MedicineModel,MedicineAdmin)
